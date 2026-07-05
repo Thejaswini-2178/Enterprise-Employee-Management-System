@@ -1,0 +1,23 @@
+export const attendance = [
+  { id: "EMP001", date: "2026-07-04", status: "Present" },
+  { id: "EMP002", date: "2026-07-04", status: "Present" },
+  { id: "EMP003", date: "2026-07-04", status: "Present" },
+  { id: "EMP004", date: "2026-07-04", status: "Leave" },
+  { id: "EMP005", date: "2026-07-04", status: "Present" },
+  { id: "EMP006", date: "2026-07-04", status: "Present" },
+  { id: "EMP007", date: "2026-07-04", status: "Present" },
+  { id: "EMP008", date: "2026-07-04", status: "Absent" },
+  { id: "EMP009", date: "2026-07-04", status: "Present" },
+  { id: "EMP010", date: "2026-07-04", status: "Present" },
+
+  { id: "EMP001", date: "2026-07-05", status: "Present" },
+  { id: "EMP002", date: "2026-07-05", status: "Leave" },
+  { id: "EMP003", date: "2026-07-05", status: "Present" },
+  { id: "EMP004", date: "2026-07-05", status: "Present" },
+  { id: "EMP005", date: "2026-07-05", status: "Present" },
+  { id: "EMP006", date: "2026-07-05", status: "Absent" },
+  { id: "EMP007", date: "2026-07-05", status: "Present" },
+  { id: "EMP008", date: "2026-07-05", status: "Present" },
+  { id: "EMP009", date: "2026-07-05", status: "Present" },
+  { id: "EMP010", date: "2026-07-05", status: "Present" },
+];
