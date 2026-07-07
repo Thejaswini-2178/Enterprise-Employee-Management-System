@@ -128,8 +128,11 @@ import Reports from "./pages/reports/Reports";
 import Settings from "./pages/settings/Settings";
 import Login from "./pages/authentication/Login";
 
+// const isAuth = () => {
+//   return localStorage.getItem("auth") === "true";
+// };
 const isAuth = () => {
-  return localStorage.getItem("auth") === "true";
+  return sessionStorage.getItem("auth") === "true";
 };
 
 const ProtectedRoute = ({ children }) => {

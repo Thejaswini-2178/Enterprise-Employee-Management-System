@@ -7,6 +7,7 @@ const Departments = () => {
     setDepartments,
     employees,
     setEmployees,
+    addNotification,
   } = useHRMS();
 
   const [search, setSearch] = useState("");
@@ -32,7 +33,7 @@ const Departments = () => {
 
     setEditingId(null);
   };
-    const handleSubmit = () => {
+  const handleSubmit = () => {
     if (!form.name.trim() || !form.shortName.trim()) {
       alert("Please fill all fields.");
       return;
@@ -69,10 +70,10 @@ const Departments = () => {
         prev.map((dept) =>
           dept.id === editingId
             ? {
-                ...dept,
-                name: form.name,
-                shortName: form.shortName,
-              }
+              ...dept,
+              name: form.name,
+              shortName: form.shortName,
+            }
             : dept
         )
       );
@@ -82,13 +83,17 @@ const Departments = () => {
           prev.map((emp) =>
             emp.department === oldDepartment.shortName
               ? {
-                  ...emp,
-                  department: form.shortName,
-                }
+                ...emp,
+                department: form.shortName,
+              }
               : emp
           )
         );
       }
+      addNotification(
+        "Department Updated",
+        `${form.name} department updated successfully`
+      );
     } else {
       setDepartments((prev) => [
         ...prev,
@@ -98,6 +103,10 @@ const Departments = () => {
           shortName: form.shortName,
         },
       ]);
+      addNotification(
+        "Department Added",
+        `${form.name} department created successfully`
+      );
     }
 
     clearForm();
@@ -128,12 +137,18 @@ const Departments = () => {
     }
 
     if (window.confirm("Delete this department?")) {
+
       setDepartments((prev) =>
         prev.filter((d) => d.id !== dept.id)
       );
+
+      addNotification(
+        "Department Deleted",
+        `${dept.name} department deleted successfully`
+      );
     }
   };
-    return (
+  return (
     <div className="space-y-6">
 
       {/* Header */}
@@ -335,7 +350,7 @@ const Departments = () => {
         </table>
 
       </div>
-            {/* Add / Edit Department Modal */}
+      {/* Add / Edit Department Modal */}
 
       {showModal && (
 
@@ -407,11 +422,10 @@ const Departments = () => {
 
               <button
                 onClick={handleSubmit}
-                className={`px-6 py-3 rounded-lg text-white font-semibold ${
-                  editingId
-                    ? "bg-orange-500 hover:bg-orange-600"
-                    : "bg-blue-600 hover:bg-blue-700"
-                }`}
+                className={`px-6 py-3 rounded-lg text-white font-semibold ${editingId
+                  ? "bg-orange-500 hover:bg-orange-600"
+                  : "bg-blue-600 hover:bg-blue-700"
+                  }`}
               >
                 {editingId ? "Update Department" : "Add Department"}
               </button>

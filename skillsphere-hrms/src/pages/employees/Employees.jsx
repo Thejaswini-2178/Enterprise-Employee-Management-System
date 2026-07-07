@@ -10,6 +10,7 @@ const Employees = () => {
     setAttendance,
     leaves,
     setLeaves,
+    addNotification,
   } = useHRMS();
 
   const [search, setSearch] = useState("");
@@ -45,7 +46,7 @@ const Employees = () => {
 
     setEditingId(null);
   };
-    const handleSubmit = () => {
+  const handleSubmit = () => {
     if (
       !form.id.trim() ||
       !form.name.trim() ||
@@ -62,11 +63,16 @@ const Employees = () => {
         prev.map((emp) =>
           emp.id === editingId
             ? {
-                ...emp,
-                ...form,
-              }
+              ...emp,
+              ...form,
+            }
             : emp
         )
+      );
+
+      addNotification(
+        "Employee Updated",
+        `${form.name} details updated successfully`
       );
     } else {
       const exists = employees.some(
@@ -79,6 +85,10 @@ const Employees = () => {
       }
 
       setEmployees((prev) => [...prev, form]);
+      addNotification(
+        "Employee Added",
+        `${form.name} has been added successfully`
+      );
     }
 
     clearForm();
@@ -103,6 +113,10 @@ const Employees = () => {
   const handleDelete = (id) => {
     if (!window.confirm("Delete this employee?")) return;
 
+    const deletedEmployee = employees.find(
+      (emp) => emp.id === id
+    );
+
     setEmployees((prev) =>
       prev.filter((emp) => emp.id !== id)
     );
@@ -114,8 +128,13 @@ const Employees = () => {
     setLeaves((prev) =>
       prev.filter((leave) => leave.id !== id)
     );
+
+    addNotification(
+      "Employee Deleted",
+      `${deletedEmployee?.name || "Employee"} record deleted`
+    );
   };
-    return (
+  return (
     <div className="space-y-6">
 
       {/* Header */}
@@ -249,13 +268,12 @@ const Employees = () => {
                   <td className="p-4">
 
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                        emp.status === "Active"
-                          ? "bg-green-100 text-green-700"
-                          : emp.status === "On Leave"
+                      className={`px-3 py-1 rounded-full text-xs font-semibold ${emp.status === "Active"
+                        ? "bg-green-100 text-green-700"
+                        : emp.status === "On Leave"
                           ? "bg-yellow-100 text-yellow-700"
                           : "bg-red-100 text-red-700"
-                      }`}
+                        }`}
                     >
                       {emp.status}
                     </span>
@@ -308,7 +326,7 @@ const Employees = () => {
         </table>
 
       </div>
-            {/* Add / Edit Employee Modal */}
+      {/* Add / Edit Employee Modal */}
 
       {showModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
@@ -432,11 +450,10 @@ const Employees = () => {
 
               <button
                 onClick={handleSubmit}
-                className={`px-6 py-3 rounded-lg text-white font-semibold ${
-                  editingId
-                    ? "bg-orange-500 hover:bg-orange-600"
-                    : "bg-blue-600 hover:bg-blue-700"
-                }`}
+                className={`px-6 py-3 rounded-lg text-white font-semibold ${editingId
+                  ? "bg-orange-500 hover:bg-orange-600"
+                  : "bg-blue-600 hover:bg-blue-700"
+                  }`}
               >
                 {editingId ? "Update Employee" : "Add Employee"}
               </button>

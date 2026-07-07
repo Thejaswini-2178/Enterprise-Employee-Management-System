@@ -2,12 +2,13 @@ import { useState } from "react";
 import { useHRMS } from "../../context/HRMSContext";
 
 const Leave = () => {
-  const {
-    employees,
-    leaves,
-    setLeaves,
-    departments,
-  } = useHRMS();
+const {
+  employees,
+  leaves,
+  setLeaves,
+  departments,
+  addNotification,
+} = useHRMS();
 
   const today = new Date().toISOString().split("T")[0];
 
@@ -123,6 +124,10 @@ const handleSubmit = () => {
           : leave
       )
     );
+      addNotification(
+    "Leave Updated",
+    `${form.name}'s leave request updated successfully`
+  );
   } else {
     const duplicate = leaves.find(
       (leave) =>
@@ -137,6 +142,10 @@ const handleSubmit = () => {
     }
 
     setLeaves((prev) => [...prev, leaveRecord]);
+    addNotification(
+  "New Leave Request",
+  `${form.name} applied for ${form.type}`
+);
   }
 
   clearForm();
@@ -173,6 +182,10 @@ const handleDelete = (record) => {
           leave.fromDate === record.fromDate
         )
     )
+  );
+    addNotification(
+    "Leave Deleted",
+    `${record.name}'s leave record deleted`
   );
 };
 return (

@@ -158,6 +158,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./login.css";
 
+
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -168,11 +169,8 @@ export default function Login() {
     e.preventDefault();
 
     if (email === "admin@hrms.com" && password === "admin") {
-      // localStorage.setItem("auth", "true");
+      // sessionStorage.setItem("auth", "true");
       sessionStorage.setItem("auth", "true");
-
-      // IMPORTANT: go to MAIN route, not /dashboard
-      // navigate("/");
       navigate("/dashboard", { replace: true });
     } else {
       alert("Invalid credentials");
